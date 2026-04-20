@@ -66,6 +66,7 @@ Each raw CSV contains these fields:
 ## Data Quality Rules
 The ETL pipeline treats a record as valid only when all checks pass:
 - `record_id` is present
+- `record_id` values are normalized before duplicate checks so mixed formats like `1002` and `1002.0` are treated as the same ID
 - `order_date` is a valid date
 - `customer_email` matches a simple email pattern
 - `quantity` is greater than `0`
@@ -132,6 +133,7 @@ Use Python `3.11`, `3.12`, or `3.13` for the smoothest install path. During setu
 
 ## Recruiter-Friendly Talking Points
 - The ETL script keeps raw inputs separate from generated outputs, which mirrors a real operational workflow.
+- Record IDs are normalized before validation, so identifiers stay presentation-ready and duplicate checks remain reliable across mixed source files.
 - Invalid records are preserved instead of dropped silently, making issue triage and monitoring easier.
 - The pipeline log records a timezone-aware UTC timestamp and runtime so dashboards can track operational performance over time.
 - The SQL file shows how the same quality checks can be translated for warehouse or database analysis.

@@ -34,8 +34,23 @@ def is_valid_email(value: str) -> bool:
     return bool(re.match(pattern, str(value).strip()))
 
 
+def normalize_record_id(value: object) -> object:
+    if pd.isna(value):
+        return pd.NA
+
+    text = str(value).strip()
+    if not text:
+        return pd.NA
+
+    if re.fullmatch(r"\d+\.0+", text):
+        return text.split(".", maxsplit=1)[0]
+
+    return text
+
+
 def validate(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
+    df["record_id"] = df["record_id"].apply(normalize_record_id).astype("string")
 
     df["record_id_missing"] = df["record_id"].isna()
     df["order_date_valid"] = pd.to_datetime(df["order_date"], errors="coerce").notna()
@@ -44,7 +59,7 @@ def validate(df: pd.DataFrame) -> pd.DataFrame:
     df["unit_price_valid"] = pd.to_numeric(df["unit_price"], errors="coerce").fillna(0) > 0
     df["status_normalized"] = df["status"].astype(str).str.strip().str.lower()
     df["status_valid"] = df["status_normalized"].isin(VALID_STATUSES)
-    df["is_duplicate_record_id"] = df.duplicated(subset=["record_id"], keep=False)
+    df["is_duplicate_record_id"] = df["record_id"].notna() & df.duplicated(subset=["record_id"], keep=False)
 
     df["is_valid_record"] = (
         ~df["record_id_missing"]

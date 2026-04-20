@@ -1,12 +1,31 @@
 import unittest
 from datetime import datetime, timezone
 
+import pandas as pd
+
 from scripts.run_etl import (
     build_pipeline_log,
     build_quality_summary,
     load_raw_files,
     validate,
 )
+
+
+def make_record(**overrides):
+    record = {
+        "record_id": 1001,
+        "order_date": "2026-03-01",
+        "customer_email": "ama@example.com",
+        "country": "Ghana",
+        "product": "Laptop",
+        "quantity": 2,
+        "unit_price": 950,
+        "status": "processed",
+        "source_system": "ERP_A",
+        "input_file": "orders.csv",
+    }
+    record.update(overrides)
+    return record
 
 
 class RunEtlTests(unittest.TestCase):
@@ -40,6 +59,29 @@ class RunEtlTests(unittest.TestCase):
         self.assertEqual(parsed_timestamp.utcoffset(), timezone.utc.utcoffset(parsed_timestamp))
         self.assertEqual(pipeline_log.loc[0, "records_received"], 12)
         self.assertEqual(pipeline_log.loc[0, "runtime_seconds"], 1.234)
+
+    def test_validate_normalizes_record_ids_before_duplicate_checks(self) -> None:
+        df = pd.DataFrame(
+            [
+                make_record(record_id=1002),
+                make_record(record_id=1002.0, source_system="CRM_B"),
+            ]
+        )
+
+        validated = validate(df)
+
+        self.assertEqual(validated["record_id"].tolist(), ["1002", "1002"])
+        self.assertTrue(validated["is_duplicate_record_id"].all())
+        self.assertFalse(validated["is_valid_record"].any())
+
+    def test_validate_treats_blank_record_ids_as_missing(self) -> None:
+        df = pd.DataFrame([make_record(record_id="  ")])
+
+        validated = validate(df)
+
+        self.assertTrue(validated.loc[0, "record_id_missing"])
+        self.assertFalse(validated.loc[0, "is_duplicate_record_id"])
+        self.assertFalse(validated.loc[0, "is_valid_record"])
 
 
 if __name__ == "__main__":
