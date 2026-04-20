@@ -1,0 +1,7 @@
+record_id,order_date,customer_email,country,product,quantity,unit_price,status,source_system
+1001,2026-03-01,ama@example.com,Ghana,Laptop,2,950,processed,ERP_A
+1002,2026-03-01,kwame@example.com,Ghana,Mouse,3,25,shipped,ERP_A
+1003,2026-03-02,invalid-email,Nigeria,Keyboard,1,45,processed,ERP_A
+1004,bad-date,esi@example.com,Kenya,Monitor,1,180,pending,ERP_A
+1005,2026-03-03,,Ghana,Laptop Stand,1,30,processed,ERP_A
+1006,2026-03-03,abena@example.com,Ghana,Dock,0,120,processed,ERP_A

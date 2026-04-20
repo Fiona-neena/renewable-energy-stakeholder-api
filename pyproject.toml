@@ -1,0 +1,9 @@
+[project]
+name = "data-quality-etl-dashboard"
+version = "0.1.0"
+description = "Portfolio ETL and data quality monitoring dashboard project."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "pandas>=2.2,<3.0",
+]

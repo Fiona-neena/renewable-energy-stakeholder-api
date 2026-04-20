@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Dashboard Placeholder</title>
+  <desc id="desc">Placeholder image for a dashboard screenshot in the data quality ETL portfolio project.</desc>
+  <rect width="1200" height="700" fill="#f4efe5"/>
+  <rect x="40" y="40" width="1120" height="620" rx="24" fill="#fffdf8" stroke="#d9ccb5" stroke-width="4"/>
+  <rect x="80" y="90" width="310" height="130" rx="18" fill="#1f4d3b"/>
+  <rect x="445" y="90" width="310" height="130" rx="18" fill="#d97c2b"/>
+  <rect x="810" y="90" width="310" height="130" rx="18" fill="#274c77"/>
+  <rect x="80" y="270" width="500" height="320" rx="18" fill="#efe2ca"/>
+  <rect x="620" y="270" width="500" height="145" rx="18" fill="#e4edf5"/>
+  <rect x="620" y="445" width="500" height="145" rx="18" fill="#e9f2ea"/>
+  <text x="80" y="65" fill="#3f3b34" font-family="Arial, sans-serif" font-size="32" font-weight="700">Dashboard Screenshot Placeholder</text>
+  <text x="105" y="145" fill="#fffdf8" font-family="Arial, sans-serif" font-size="28" font-weight="700">Pipeline Success Rate</text>
+  <text x="105" y="188" fill="#fffdf8" font-family="Arial, sans-serif" font-size="52" font-weight="700">25.0%</text>
+  <text x="470" y="145" fill="#fffdf8" font-family="Arial, sans-serif" font-size="28" font-weight="700">Invalid Records</text>
+  <text x="470" y="188" fill="#fffdf8" font-family="Arial, sans-serif" font-size="52" font-weight="700">9</text>
+  <text x="835" y="145" fill="#fffdf8" font-family="Arial, sans-serif" font-size="28" font-weight="700">Source Systems</text>
+  <text x="835" y="188" fill="#fffdf8" font-family="Arial, sans-serif" font-size="52" font-weight="700">2</text>
+  <text x="105" y="315" fill="#3f3b34" font-family="Arial, sans-serif" font-size="24" font-weight="700">Trend / Exceptions Area</text>
+  <text x="645" y="315" fill="#2d4359" font-family="Arial, sans-serif" font-size="24" font-weight="700">Quality Breakdown</text>
+  <text x="645" y="490" fill="#35523a" font-family="Arial, sans-serif" font-size="24" font-weight="700">Source Comparison</text>
+  <polyline points="120,530 190,480 260,500 330,430 400,455 470,360 540,390" fill="none" stroke="#1f4d3b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="665" y="345" width="180" height="24" rx="12" fill="#274c77"/>
+  <rect x="665" y="385" width="260" height="24" rx="12" fill="#d97c2b"/>
+  <rect x="665" y="425" width="140" height="24" rx="12" fill="#1f4d3b"/>
+  <rect x="665" y="520" width="120" height="24" rx="12" fill="#1f4d3b"/>
+  <rect x="665" y="560" width="210" height="24" rx="12" fill="#274c77"/>
+  <rect x="665" y="600" width="170" height="24" rx="12" fill="#d97c2b"/>
+</svg>

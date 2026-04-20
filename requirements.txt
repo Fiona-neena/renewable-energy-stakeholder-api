@@ -1,0 +1,2 @@
+# Use Python 3.11-3.13 for the smoothest setup experience.
+pandas>=2.2,<3.0

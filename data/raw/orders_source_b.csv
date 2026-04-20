@@ -1,0 +1,7 @@
+record_id,order_date,customer_email,country,product,quantity,unit_price,status,source_system
+1007.0,2026-03-04,joel@example.com,Rwanda,Tablet,2,300,processed,CRM_B
+1008.0,2026-03-04,nancy@example.com,Ghana,Phone,1,500,cancelled,CRM_B
+1002.0,2026-03-04,kwame@example.com,Ghana,Mouse,3,25,shipped,CRM_B
+1009.0,2026-03-05,mina@example.com,Uganda,Headset,2,-10,processed,CRM_B
+1010.0,2026-03-05,yaw@example.com,Ghana,Router,1,80,unknown,CRM_B
+,2026-03-05,fifi@example.com,Ghana,Webcam,1,60,processed,CRM_B
