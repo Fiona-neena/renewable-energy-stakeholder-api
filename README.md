@@ -28,6 +28,7 @@ data-quality-etl-dashboard/
 |       |-- orders_source_a.csv
 |       `-- orders_source_b.csv
 |-- screenshots/
+|   |-- dashboard-overview.png
 |   `-- dashboard-placeholder.svg
 |-- scripts/
 |   |-- __init__.py
@@ -39,13 +40,13 @@ data-quality-etl-dashboard/
     `-- test_run_etl.py
 ```
 
-## Dashboard Screenshot Placeholder
-Add your Power BI or Excel screenshot to `screenshots/` and replace the placeholder below when you are ready to publish.
+## Dashboard Overview
+The repository now includes an interim dashboard preview based on the processed ETL outputs. You can replace it later with a Power BI export saved to the same `screenshots/dashboard-overview.png` path.
 
-![Dashboard placeholder](screenshots/dashboard-placeholder.svg)
+![Dashboard overview](screenshots/dashboard-overview.png)
 
 Suggested caption for recruiters:
-`Pipeline overview showing valid vs invalid records, source volume, and daily runtime trend.`
+`Pipeline overview showing valid vs invalid records, validation issues, source volume, and runtime.`
 
 ## Inputs
 Each raw CSV contains these fields:
