@@ -10,6 +10,11 @@ Key skills shown in this repository:
 - SQL-based quality analysis
 - Portfolio-friendly documentation and reproducible setup
 
+## Business Impact
+- Prevents unreliable operational data from reaching downstream reporting by validating records before they are published.
+- Preserves invalid rows for follow-up instead of dropping them silently, which makes issue triage easier for data and operations teams.
+- Produces clean outputs, exception files, KPI summaries, and pipeline logs that are ready for dashboarding and recruiter review.
+
 ## Business Scenario
 A company receives daily order data from multiple operational systems. The files can contain duplicate record IDs, invalid dates, missing emails, invalid quantities, bad prices, and unsupported statuses. The goal is to build a lightweight pipeline that catches those issues early and creates consistent outputs for reporting and monitoring.
 
@@ -149,6 +154,11 @@ The dashboard-ready fields and recommended KPI definitions are documented in `da
 
 ## SQL Checks
 Example SQL quality checks live in `sql/quality_checks.sql` and can be adapted for a warehouse table named `orders`.
+
+## What I Would Build Next
+- Add a simple error-reason column so invalid records can be grouped by the exact rule that failed.
+- Store daily pipeline runs historically to make dashboard trends more realistic over time.
+- Add a lightweight automated report or alert when invalid-record rates rise above a threshold.
 
 ## Codex Workflow
 This repo is set up to work well with Codex:
