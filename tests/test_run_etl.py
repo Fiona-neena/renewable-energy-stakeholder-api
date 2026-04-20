@@ -83,6 +83,39 @@ class RunEtlTests(unittest.TestCase):
         self.assertFalse(validated.loc[0, "is_duplicate_record_id"])
         self.assertFalse(validated.loc[0, "is_valid_record"])
 
+    def test_validate_flags_invalid_email(self) -> None:
+        df = pd.DataFrame([make_record(customer_email="not-an-email")])
+
+        validated = validate(df)
+
+        self.assertFalse(validated.loc[0, "email_valid"])
+        self.assertFalse(validated.loc[0, "is_valid_record"])
+
+    def test_validate_flags_non_positive_quantity(self) -> None:
+        df = pd.DataFrame([make_record(quantity=0)])
+
+        validated = validate(df)
+
+        self.assertFalse(validated.loc[0, "quantity_valid"])
+        self.assertFalse(validated.loc[0, "is_valid_record"])
+
+    def test_validate_flags_non_positive_unit_price(self) -> None:
+        df = pd.DataFrame([make_record(unit_price=-10)])
+
+        validated = validate(df)
+
+        self.assertFalse(validated.loc[0, "unit_price_valid"])
+        self.assertFalse(validated.loc[0, "is_valid_record"])
+
+    def test_validate_flags_invalid_status_values(self) -> None:
+        df = pd.DataFrame([make_record(status="unknown")])
+
+        validated = validate(df)
+
+        self.assertEqual(validated.loc[0, "status_normalized"], "unknown")
+        self.assertFalse(validated.loc[0, "status_valid"])
+        self.assertFalse(validated.loc[0, "is_valid_record"])
+
 
 if __name__ == "__main__":
     unittest.main()
