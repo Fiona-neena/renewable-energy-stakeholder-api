@@ -3,7 +3,7 @@ from importlib import metadata
 
 EXPECTED_FILES = {"orders_source_a.csv", "orders_source_b.csv"}
 MIN_SUPPORTED_PYTHON = (3, 11)
-MAX_SUPPORTED_PYTHON = (3, 14)
+MAX_SUPPORTED_PYTHON = (3, 15)
 
 
 def main() -> int:
@@ -29,8 +29,7 @@ def main() -> int:
     from run_etl import RAW_DIR, load_raw_files, validate
 
     available_files = {path.name for path in RAW_DIR.glob("*.csv")}
-    missing_files = sorted(EXPECTED_FILES - available_files)
-    if missing_files:
+    if (missing_files := sorted(EXPECTED_FILES - available_files)):
         print(f"Setup check failed: missing raw files: {', '.join(missing_files)}")
         return 1
 

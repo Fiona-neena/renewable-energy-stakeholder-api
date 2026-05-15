@@ -1,6 +1,41 @@
-.venv/
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables
+.env
+backend/.env
+
+# Pytest
 .pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data outputs
 data/processed/*.csv
-*.zip
+
+# Logs
+*.log
+
+# Coverage
+htmlcov/
+.coverage
+
+# SQLite
+*.db
+
+# Build
+dist/
+build/

@@ -1,173 +1,450 @@
-# Data Quality Monitoring & ETL Operations Dashboard
+# Data Quality ETL Dashboard + Renewable Energy Stakeholder API
+![Python](https://img.shields.io/badge/Python-3.14-blue?style=for-the-badge&logo=python)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791?style=for-the-badge&logo=postgresql)
+![Pytest](https://img.shields.io/badge/Tests-Pytest-success?style=for-the-badge&logo=pytest)
+![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker)
+![JWT](https://img.shields.io/badge/Auth-JWT-orange?style=for-the-badge)
+![Pandas](https://img.shields.io/badge/Pandas-ETL-150458?style=for-the-badge&logo=pandas)
+
+A portfolio project combining a Python ETL data-quality pipeline with a FastAPI backend for renewable energy stakeholder and survey follow-up management.
+
+This repository demonstrates practical backend engineering, operational reporting workflows, explicit data validation, authentication, testing, and container-based local development.
+
+---
+
+## Overview
+
+This repository combines two complementary Python projects:
+
+1. A **Data Quality ETL Dashboard Pipeline** for cleaning and validating operational datasets.
+2. A **Renewable Energy Stakeholder API** built with FastAPI and PostgreSQL for managing companies, surveys, and outreach workflows.
+
+Together, these projects demonstrate:
+
+- ETL engineering
+- backend API development
+- authentication systems
+- operational workflow design
+- testing and validation
+- structured Python architecture
+- container-based local development
+
+---
 
 ## Recruiter Snapshot
-This project demonstrates how a Data Operations Analyst can turn messy operational order files into dashboard-ready outputs. The pipeline loads CSV data from multiple source systems, applies data quality rules, separates valid and invalid records, and produces KPI-friendly summaries for Power BI or Excel.
 
-Key skills shown in this repository:
-- ETL workflow design with Python and pandas
-- Data quality validation and exception handling
-- KPI logging for operational monitoring
-- SQL-based quality analysis
-- Portfolio-friendly documentation and reproducible setup
+This project demonstrates practical software engineering and data-engineering workflows used in operational environments.
 
-## Business Impact
-- Prevents unreliable operational data from reaching downstream reporting by validating records before they are published.
-- Preserves invalid rows for follow-up instead of dropping them silently, which makes issue triage easier for data and operations teams.
-- Produces clean outputs, exception files, KPI summaries, and pipeline logs that are ready for dashboarding and recruiter review.
+Key capabilities include:
 
-## Business Scenario
-A company receives daily order data from multiple operational systems. The files can contain duplicate record IDs, invalid dates, missing emails, invalid quantities, bad prices, and unsupported statuses. The goal is to build a lightweight pipeline that catches those issues early and creates consistent outputs for reporting and monitoring.
+- Python ETL pipeline design using pandas
+- Explicit data-quality validation rules
+- FastAPI REST API development
+- SQLAlchemy ORM integration
+- PostgreSQL database workflows
+- JWT authentication
+- Survey follow-up tracking systems
+- API testing with Pytest
+- Local Docker and container workflows
+- Structured modular backend architecture
+
+---
 
 ## Repository Structure
+
 ```text
 data-quality-etl-dashboard/
-|-- AGENTS.md
-|-- README.md
-|-- requirements.txt
-|-- dashboard/
-|   `-- dashboard_fields.md
-|-- data/
-|   |-- processed/
-|   |   `-- .gitkeep
-|   `-- raw/
-|       |-- orders_source_a.csv
-|       `-- orders_source_b.csv
-|-- screenshots/
-|   |-- dashboard-overview.png
-|   `-- dashboard-placeholder.svg
-|-- scripts/
-|   |-- __init__.py
-|   |-- run_etl.py
-|   `-- setup_check.py
-|-- sql/
-|   `-- quality_checks.sql
-`-- tests/
-    `-- test_run_etl.py
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── routes/
+│   │   │   │   ├── auth.py
+│   │   │   │   ├── companies.py
+│   │   │   │   └── survey_followups.py
+│   │   │   ├── deps.py
+│   │   │   └── router.py
+│   │   ├── core/
+│   │   ├── db/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   └── main.py
+│   ├── tests/
+│   ├── Dockerfile
+│   └── .env.example
+│
+├── dashboard/
+│
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── reference/
+│
+├── screenshots/
+│
+├── scripts/
+│   ├── run_etl.py
+│   └── setup_check.py
+│
+├── sql/
+│   └── quality_checks.sql
+│
+├── tests/
+│
+├── docker-compose.yml
+├── pyproject.toml
+├── requirements.txt
+├── README.md
+└── AGENTS.md
 ```
 
+---
+
+## Renewable Energy Stakeholder Backend
+
+The backend is designed for teams managing:
+
+- renewable energy stakeholders
+- outreach workflows
+- survey follow-ups
+- operational company records
+
+The API supports authenticated operational workflows using FastAPI and PostgreSQL.
+
+---
+
+## Backend Features
+
+- FastAPI REST API
+- PostgreSQL-ready SQLAlchemy models
+- JWT authentication
+- User registration and login
+- CRUD APIs for renewable energy companies
+- Survey follow-up tracking
+- Protected authenticated endpoints
+- Container-based API and PostgreSQL setup
+- Pytest API testing
+
+---
+
+## Core Backend Entities
+
+### Companies
+
+Each company record stores:
+
+- stakeholder name
+- stakeholder type
+- renewable energy sector
+- contact details
+- country
+- active or inactive status
+- operational notes
+
+### Survey Follow-Ups
+
+Each follow-up stores:
+
+- linked company
+- survey name
+- workflow status
+- assignee
+- due date
+- last and next contact timestamps
+- response received status
+- notes
+- audit fields
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| POST | `/api/v1/auth/register` | Register user |
+| POST | `/api/v1/auth/token` | Login and receive JWT token |
+| GET | `/api/v1/auth/me` | View authenticated user |
+| POST | `/api/v1/companies/` | Create company |
+| GET | `/api/v1/companies/` | List companies |
+| GET | `/api/v1/companies/{company_id}` | Get company |
+| PUT | `/api/v1/companies/{company_id}` | Update company |
+| DELETE | `/api/v1/companies/{company_id}` | Delete company |
+| POST | `/api/v1/survey-followups/` | Create follow-up |
+| GET | `/api/v1/survey-followups/` | List follow-ups |
+| GET | `/api/v1/survey-followups/{followup_id}` | Get follow-up |
+| PUT | `/api/v1/survey-followups/{followup_id}` | Update follow-up |
+| DELETE | `/api/v1/survey-followups/{followup_id}` | Delete follow-up |
+| GET | `/health` | Health check |
+
+---
+
+## Authentication Flow
+
+1. Register a user:
+
+```http
+POST /api/v1/auth/register
+```
+
+1. Login:
+
+```http
+POST /api/v1/auth/token
+```
+
+1. Copy the JWT token returned by the API.
+
+1. Use the token in authenticated requests:
+
+```text
+Authorization: Bearer <token>
+```
+
+---
+
+## Local Backend Setup
+
+Recommended Python versions:
+
+- Python 3.11
+- Python 3.12
+- Python 3.13
+
+Python 3.14 may work, but some packages may still be stabilizing.
+
+---
+
+### 1. Create Virtual Environment
+
+#### Windows
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate
+```
+
+#### macOS/Linux
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+---
+
+### 2. Install Dependencies
+
+```powershell
+pip install -r requirements.txt
+```
+
+---
+
+### 3. Create Backend Environment File
+
+#### Windows PowerShell
+
+```powershell
+Copy-Item backend\.env.example backend\.env
+```
+
+#### macOS/Linux 1
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+---
+
+### 4. Update Database Credentials
+
+Edit:
+
+```text
+backend/.env
+```
+
+if your PostgreSQL credentials differ from the defaults.
+
+---
+
+### 5. Start Backend API
+
+#### Docker Setup
+
+```powershell
+docker compose up --build
+```
+
+#### Local Development
+
+```powershell
+python -m uvicorn backend.app.main:app --reload
+```
+
+---
+
+### 6. Open Swagger Documentation
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+The Swagger interface allows testing of:
+
+- authentication flows
+- company CRUD operations
+- survey follow-up workflows
+- API validation
+
+---
+
+## Running Backend Tests
+
+```powershell
+pytest backend/tests -v
+```
+
+The backend tests use SQLite in-memory databases for fast local execution.
+
+---
+
+## ETL Dashboard Pipeline
+
+The ETL section demonstrates how messy operational order data can be:
+
+- validated
+- cleaned
+- transformed
+- monitored
+- prepared for dashboard reporting
+
+---
+
+## Business Scenario
+
+A company receives operational order data from multiple systems.
+
+The raw files may contain:
+
+- duplicate IDs
+- invalid dates
+- missing emails
+- invalid quantities
+- invalid prices
+- unsupported workflow statuses
+
+The ETL pipeline catches and isolates these issues before reporting.
+
+---
+
 ## Dashboard Overview
-The repository now includes an interim dashboard preview based on the processed ETL outputs. You can replace it later with a Power BI export saved to the same `screenshots/dashboard-overview.png` path.
 
 ![Dashboard overview](screenshots/dashboard-overview.png)
 
-Suggested caption for recruiters:
-`Pipeline overview showing valid vs invalid records, validation issues, source volume, and runtime.`
+Suggested recruiter caption:
 
-## Inputs
-Each raw CSV contains these fields:
+> Pipeline overview showing valid versus invalid records, validation issues, source volume, and runtime metrics.
 
-| Column | Description |
-| --- | --- |
-| `record_id` | Unique order identifier |
-| `order_date` | Order creation date |
-| `customer_email` | Customer contact email |
-| `country` | Order country |
-| `product` | Product name |
-| `quantity` | Units ordered |
-| `unit_price` | Unit selling price |
-| `status` | Operational order status |
-| `source_system` | Upstream system that sent the record |
+---
 
 ## Data Quality Rules
-The ETL pipeline treats a record as valid only when all checks pass:
-- `record_id` is present
-- `record_id` values are normalized before duplicate checks so mixed formats like `1002` and `1002.0` are treated as the same ID
-- `order_date` is a valid date
-- `customer_email` matches a simple email pattern
-- `quantity` is greater than `0`
-- `unit_price` is greater than `0`
-- `status` is one of `pending`, `processed`, `shipped`, or `cancelled`
-- `record_id` is not duplicated across the batch
 
-## Outputs
-Running the pipeline creates these files in `data/processed/`:
+A record is considered valid only if:
+
+- `record_id` exists
+- `record_id` values are normalized before duplicate checks
+- `order_date` is valid
+- `customer_email` matches email validation rules
+- `quantity > 0`
+- `unit_price > 0`
+- `status` is supported
+- no duplicate `record_id` exists
+
+Allowed statuses:
+
+- pending
+- processed
+- shipped
+- cancelled
+
+---
+
+## ETL Outputs
 
 | File | Purpose |
 | --- | --- |
-| `clean_orders.csv` | Records that passed all validation rules |
-| `invalid_orders.csv` | Records rejected by one or more rules |
-| `quality_summary.csv` | KPI-style summary of validation results |
-| `pipeline_log.csv` | Pipeline run metadata including timestamp and runtime |
+| `clean_orders.csv` | Valid records |
+| `invalid_orders.csv` | Invalid records |
+| `quality_summary.csv` | KPI summary |
+| `pipeline_log.csv` | Pipeline execution metadata |
 
-The output structure is intentionally simple so the files can be connected directly to a dashboard.
+---
 
-## Quick Start
-Use Python `3.11`, `3.12`, or `3.13` for the smoothest install path. During setup on this machine, `Python 3.14.3` could not resolve a compatible `pandas` package, so this repository now treats `3.11-3.13` as the supported range.
+## Running the ETL Pipeline
 
-1. Create a virtual environment:
+### 1. Run Setup Check
 
-   ```bash
-   python -m venv .venv
-   ```
+```powershell
+python scripts/setup_check.py
+```
 
-2. Activate it:
+### 2. Run ETL Pipeline
 
-   Windows:
-   ```bash
-   .venv\Scripts\activate
-   ```
+```powershell
+python scripts/run_etl.py
+```
 
-   macOS or Linux:
-   ```bash
-   source .venv/bin/activate
-   ```
+### 3. Run ETL Tests
 
-3. Install dependencies:
+```powershell
+python -m unittest discover -s tests -v
+```
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+---
 
-4. Run the setup check:
+## SQL Quality Checks
 
-   ```bash
-   python scripts/setup_check.py
-   ```
+Example SQL validation checks are included in:
 
-5. Run the ETL pipeline:
+```text
+sql/quality_checks.sql
+```
 
-   ```bash
-   python scripts/run_etl.py
-   ```
+These checks can be adapted for warehouse or reporting tables.
 
-6. Run the tests:
+---
 
-   ```bash
-   python -m unittest discover -s tests -v
-   ```
+## Development Notes
 
-## Recruiter-Friendly Talking Points
-- The ETL script keeps raw inputs separate from generated outputs, which mirrors a real operational workflow.
-- Record IDs are normalized before validation, so identifiers stay presentation-ready and duplicate checks remain reliable across mixed source files.
-- Invalid records are preserved instead of dropped silently, making issue triage and monitoring easier.
-- The pipeline log records a timezone-aware UTC timestamp and runtime so dashboards can track operational performance over time.
-- The SQL file shows how the same quality checks can be translated for warehouse or database analysis.
+The following development artifacts are excluded through `.gitignore`:
 
-## Suggested Dashboard Pages
-1. Pipeline Overview: total records, valid records, invalid records, success rate, runtime trend.
-2. Data Quality Breakdown: duplicates, missing IDs, invalid emails, invalid dates, invalid quantities, invalid prices, invalid statuses.
-3. Source System Performance: records by source system, invalid rate by source, top countries, top products.
-4. Exceptions Queue: invalid records by error type and the oldest unresolved issue date.
+```text
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+*.zip
+```
 
-## Data Dictionary
-The dashboard-ready fields and recommended KPI definitions are documented in `dashboard/dashboard_fields.md`.
+---
 
-## SQL Checks
-Example SQL quality checks live in `sql/quality_checks.sql` and can be adapted for a warehouse table named `orders`.
+## Why This Project Works Well as a Portfolio Piece
 
-## What I Would Build Next
-- Add a simple error-reason column so invalid records can be grouped by the exact rule that failed.
-- Store daily pipeline runs historically to make dashboard trends more realistic over time.
-- Add a lightweight automated report or alert when invalid-record rates rise above a threshold.
+This repository demonstrates more than notebooks or isolated scripts.
 
-## Codex Workflow
-This repo is set up to work well with Codex:
-- `AGENTS.md` gives the coding agent project-specific rules.
-- The folder layout is consistent with the ETL pipeline paths.
-- The setup check and tests make it easy for Codex to verify changes safely.
+It combines:
 
-Useful prompts to start with:
-- `Review this repository and improve it for a Data Operations Analyst portfolio project.`
-- `Add a dashboard screenshot section and improve the README for recruiters.`
-- `Refactor the ETL script for readability without changing outputs.`
-- `Create one more dashboard page idea that strengthens the operations story.`
+- ETL engineering
+- backend API development
+- authentication systems
+- operational workflows
+- testing and validation
+- reporting workflows
+- PostgreSQL integration
+- container-based deployment structure
+
+The project structure reflects practical backend and data-engineering workflows commonly used in production environments.

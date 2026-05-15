@@ -1,2 +1,12 @@
 # Use Python 3.11-3.13 for the smoothest setup experience.
 pandas>=2.2,<3.0
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.34,<1.0
+sqlalchemy>=2.0,<3.0
+psycopg[binary]>=3.2,<4.0
+pydantic-settings>=2.6,<3.0
+PyJWT>=2.9,<3.0
+python-multipart>=0.0.9,<1.0
+email-validator>=2.2,<3.0
+pytest>=8.3,<9.0
+httpx>=0.28,<1.0
