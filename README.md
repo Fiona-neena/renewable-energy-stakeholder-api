@@ -1,4 +1,5 @@
 # Data Quality ETL Dashboard + Renewable Energy Stakeholder API
+
 ![Python](https://img.shields.io/badge/Python-3.14-blue?style=for-the-badge&logo=python)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791?style=for-the-badge&logo=postgresql)
@@ -10,6 +11,25 @@
 A portfolio project combining a Python ETL data-quality pipeline with a FastAPI backend for renewable energy stakeholder and survey follow-up management.
 
 This repository demonstrates practical backend engineering, operational reporting workflows, explicit data validation, authentication, testing, and container-based local development.
+
+## Live Demo
+
+The API is deployed on Render:
+
+[Open Live API](https://renewable-energy-stakeholder-api.onrender.com)
+
+[Open Swagger Docs](https://renewable-energy-stakeholder-api.onrender.com/docs)
+
+[Open ReDoc](https://renewable-energy-stakeholder-api.onrender.com/redoc)
+
+## Features
+
+- JWT Authentication
+- FastAPI Backend
+- Company CRUD APIs
+- Survey Follow-Up Management
+- PostgreSQL-ready architecture
+- ETL validation pipeline
 
 ---
 
@@ -50,6 +70,20 @@ Key capabilities include:
 - Structured modular backend architecture
 
 ---
+
+## Application Preview
+
+Copy-Item "C:\Users\fiifi\Pictures\Screenshots\Screenshot 2026-05-15 164032.png" "C:\Users\fiifi\Desktop\PROJECTS\Data Ananlysis\screenshots\home-light.png"
+
+Copy-Item "C:\Users\fiifi\Pictures\Screenshots\Screenshot 2026-05-15 164058.png" "C:\Users\fiifi\Desktop\PROJECTS\Data Ananlysis\screenshots\home-dark.png"
+
+Copy-Item "C:\Users\fiifi\Pictures\Screenshots\Screenshot 2026-05-15 164146.png" "C:\Users\fiifi\Desktop\PROJECTS\Data Ananlysis\screenshots\swagger-docs.png"
+
+Copy-Item "C:\Users\fiifi\Pictures\Screenshots\Screenshot 2026-05-15 164233.png" "C:\Users\fiifi\Desktop\PROJECTS\Data Ananlysis\screenshots\redoc-docs.png"
+
+Copy-Item "C:\Users\fiifi\Pictures\Screenshots\Screenshot 2026-05-15 164704.png" "C:\Users\fiifi\Desktop\PROJECTS\Data Ananlysis\screenshots\backend-tests.png"
+
+Copy-Item "C:\Users\fiifi\Pictures\Screenshots\Screenshot 2026-05-15 164617.png" "C:\Users\fiifi\Desktop\PROJECTS\Data Ananlysis\screenshots\backend-workflow.png"
 
 ## Repository Structure
 
@@ -180,6 +214,19 @@ Each follow-up stores:
 
 ---
 
+## PostgreSQL Setup
+
+The backend is configured for PostgreSQL using SQLAlchemy and Psycopg.
+
+Default local database settings:
+
+- Database: `stakeholder_db`
+- User: `postgres`
+- Password: `postgres`
+- Port: `5432`
+
+Update `backend/.env` if your credentials differ.
+
 ## Authentication Flow
 
 1. Register a user:
@@ -300,6 +347,12 @@ The Swagger interface allows testing of:
 - API validation
 
 ---
+
+## Running The Backend
+
+```bash
+uvicorn backend.app.main:app --reload
+```
 
 ## Running Backend Tests
 
